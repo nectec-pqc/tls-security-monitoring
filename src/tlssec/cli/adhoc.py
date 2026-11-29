@@ -100,13 +100,13 @@ def compile_data_sources(state: AppState, sources: list[Path], outdir: Path):
                     stdout_text = stdout_path.read_text()
                     for extract in new_extracts:
                         extract['raw_text'] = stdout_text
-                extracts[doc.kind].extend(new_extracts)
+                extracts[doc.data.type].extend(new_extracts)
             case 'ssh-audit':
-                extracts[doc.kind].append(
+                extracts[doc.data.type].append(
                     doc.data.content.extract_adhoc_summary()
                 )
             case 'nmap':
-                extracts[doc.kind].extend(
+                extracts[doc.data.type].extend(
                     Nmap.extract_endpoints_from_xml(doc.data.soup)
                 )
 
