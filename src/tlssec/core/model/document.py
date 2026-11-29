@@ -56,7 +56,7 @@ class Document[D](BaseModel):
             )
 
 
-class DocumentList[D](Document[list[Document[D]]]):
+class DocumentList[D](Document[list[D]]):
     """Document that is a list of other documents"""
     kind: Literal['list'] = 'list'
-    data: list[Document[D]] = []
+    data: list[D] = []

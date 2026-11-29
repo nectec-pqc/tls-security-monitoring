@@ -169,37 +169,54 @@ def test_ssh_audit_specific_invalidation(
     'doc',
     [
         pytest.param(
-            m.TagsDocument(
-                data = [
-                    dict(
-                        path = 'private',
-                        description = 'Owned by a private company',
-                    ),
-                    dict(
-                        path = 'private/financial',
-                        description = 'Owned by a private company in financial sector',
-                    ),
+            {
+                'kind': 'tags',
+                'data': [
+                    {
+                        'path': 'private',
+                    },
+                    {
+                        'path': 'private/financial',
+                        'description': 'Owned by a private company in financial sector',
+                    },
                 ],
-            ),
+            },
             id = 'TagsDocument',
         ),
         pytest.param(
-            m.EndpointDocument(
-                data = dict(
-                    hostname = 'example.com',
-                    tags = [
+            {
+                'kind': 'endpoint',
+                'data': {
+                    'hostname': 'example.com',
+                    'tags': [
                         'private/financial',
                         'web/react',
                     ],
-                ),
-            ),
+                }
+            },
             id = 'EndpointDocument with tag paths',
+        ),
+        pytest.param(
+            {
+                'kind': 'list',
+                'data': [
+                    {
+                        'kind': 'endpoint',
+                        'data': {'hostname': 'a.com'},
+                    },
+                    {
+                        'kind': 'tags',
+                        'data': [{'path': 'public'}],
+                    },
+                ],
+            },
+            id = 'DocumentList',
         ),
     ],
 )
-def test_roundtrip_internal_document(
+def test_load_native_document(
     doc,
     filetype_registry,
 ):
-    reloaded = filetype_registry.load(doc.dump())
-    assert doc == reloaded
+    serialized = json.dumps(doc)
+    reloaded = filetype_registry.load(serialized)

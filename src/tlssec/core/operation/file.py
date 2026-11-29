@@ -56,11 +56,18 @@ def ReadTlssecNativeDocument(doc) -> m.Document:
         ],
         Field(discriminator = 'type'),
     ]
-    NativeDocument = Annotated[
+    SingleNativeDocument = Annotated[
         Union[
             m.TagsDocument,
             m.EndpointDocument,
             m.ExternalDocument[ConcreteExternalRaw],
+        ],
+        Field(discriminator = 'kind'),
+    ]
+    NativeDocument = Annotated[
+        Union[
+            m.DocumentList[SingleNativeDocument],
+            SingleNativeDocument,
         ],
         Field(discriminator = 'kind'),
     ]
