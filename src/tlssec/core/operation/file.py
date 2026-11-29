@@ -8,6 +8,7 @@ import bs4
 from pydantic import (
     Field,
     JsonValue,
+    TypeAdapter,
 )
 import yaml
 
@@ -55,10 +56,14 @@ def ReadTlssecNativeDocument(doc) -> m.Document:
         ],
         Field(discriminator = 'type'),
     ]
-    # There are native docs that are not just wrapper of external document
-    # TODO: Add more native document types here
-    NativeDocument = m.ExternalDocument[ConcreteExternalRaw]
-    return NativeDocument.model_validate(doc)
+    NativeDocument = Annotated[
+        Union[
+            m.EndpointDocument,
+            m.ExternalDocument[ConcreteExternalRaw],
+        ],
+        Field(discriminator = 'kind'),
+    ]
+    return TypeAdapter(NativeDocument).validate_python(doc)
 
 
 @as_task(dependency = ReadXml)

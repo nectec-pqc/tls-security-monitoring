@@ -1,6 +1,10 @@
 from datetime import datetime, UTC
-from typing import Optional
 from enum import StrEnum, auto
+from pathlib import PurePosixPath
+from typing import (
+    Literal,
+    Optional,
+)
 
 from pydantic import (
     BaseModel,
@@ -25,6 +29,7 @@ from sqlalchemy.orm import (
 from tlssec.database.base import Base
 from tlssec.database.types import InetType
 from tlssec.core.model.validator import UrlPath
+from .document import Document
 from .validator import EmptyToNoneStr
 
 
@@ -163,3 +168,11 @@ Index(
     EndpointTable.transport_protocol,
     unique = True,
 )
+
+
+class EndpointApi(Endpoint):
+    tags: list[PurePosixPath] = []
+
+
+class EndpointDocument(Document[EndpointApi]):
+    kind: Literal['endpoint'] = 'endpoint'

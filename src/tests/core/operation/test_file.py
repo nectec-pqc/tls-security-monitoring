@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+import tlssec.core.model as m
 from tlssec.core.operation.file import FiletypeRegistry
 from tlssec.task import AllAlternativesFailledError
 
@@ -162,3 +163,28 @@ def test_ssh_audit_specific_invalidation(
             json.dumps(invalid)
         )
     assert excinfo_invalid_doc.group_contains(ValueError, match = '\ndata\\.content\\.enc\n')
+
+
+@pytest.mark.parametrize(
+    'doc',
+    [
+        pytest.param(
+            m.EndpointDocument(
+                data = dict(
+                    hostname = 'example.com',
+                    tags = [
+                        'private/financial',
+                        'web/react',
+                    ],
+                ),
+            ),
+            id = 'EndpointDocument with tag paths',
+        ),
+    ],
+)
+def test_roundtrip_internal_document(
+    doc,
+    filetype_registry,
+):
+    reloaded = filetype_registry.load(doc.dump())
+    assert doc == reloaded
