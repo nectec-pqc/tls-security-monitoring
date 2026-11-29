@@ -62,19 +62,12 @@ ENTRYPOINT ["jupyter", "lab", "--ip=0.0.0.0"]
 CMD []
 
 
-FROM base AS base-prod
+FROM base AS prod
 # Install application source code
 COPY README.md ./
 COPY --exclude=src/tests src src/
 RUN --mount=type=cache,target=/root/.cache/uv \
   uv sync --locked --no-dev
-
-
-# Final production image is as small as possible.
-# No uv in final image.
-FROM python:3.15-slim-trixie AS prod
-COPY --from=base-prod /opt/app /opt/app
-ENV PATH="/opt/app/.venv/bin:$PATH"
 USER 1000:1000
 WORKDIR /home/tlssec
 ENTRYPOINT ["tlssec"]
