@@ -58,6 +58,7 @@ def ReadTlssecNativeDocument(doc) -> m.Document:
     ]
     NativeDocument = Annotated[
         Union[
+            m.TagsDocument,
             m.EndpointDocument,
             m.ExternalDocument[ConcreteExternalRaw],
         ],

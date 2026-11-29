@@ -169,6 +169,21 @@ def test_ssh_audit_specific_invalidation(
     'doc',
     [
         pytest.param(
+            m.TagsDocument(
+                data = [
+                    dict(
+                        path = 'private',
+                        description = 'Owned by a private company',
+                    ),
+                    dict(
+                        path = 'private/financial',
+                        description = 'Owned by a private company in financial sector',
+                    ),
+                ],
+            ),
+            id = 'TagsDocument',
+        ),
+        pytest.param(
             m.EndpointDocument(
                 data = dict(
                     hostname = 'example.com',

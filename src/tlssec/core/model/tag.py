@@ -1,13 +1,27 @@
 from collections.abc import Iterator
 from pathlib import PurePosixPath
-from typing import Optional
+from typing import (
+    Annotated,
+    Literal,
+    Optional,
+)
 
 from pydantic import BaseModel, ConfigDict, Field as PydanticField
 from sqlalchemy import Integer, Identity, UniqueConstraint, String, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship, attribute_keyed_dict
 
 from tlssec.database.base import Base
+from .document import Document
 from .validator import EmptyToNoneStr
+
+
+TagDescription = Annotated[
+    EmptyToNoneStr,
+    PydanticField(
+        min_length = 1,
+        max_length = 500,
+    ),
+]
 
 
 class Tag(BaseModel):
@@ -21,11 +35,7 @@ class Tag(BaseModel):
         max_length = 30,
         pattern = r'^[a-zA-Z_][a-zA-Z0-9_]*$',
     )
-    description: EmptyToNoneStr = PydanticField(
-        default = None,
-        min_length = 1,
-        max_length = 500,
-    )
+    description: TagDescription = None
 
 
 class TagTable(Base):
@@ -105,3 +115,12 @@ class EndpointTagMapTable(Base):
         primary_key = True,
         index = True,
     )
+
+
+class TagApi(BaseModel):
+    path: PurePosixPath
+    description: TagDescription = None
+
+
+class TagsDocument(Document[list[TagApi]]):
+    kind: Literal['tags'] = 'tags'

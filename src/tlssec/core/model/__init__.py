@@ -1,4 +1,10 @@
-from .tag import Tag, TagTable, EndpointTagMapTable
+from .tag import (
+    EndpointTagMapTable,
+    Tag,
+    TagApi,
+    TagTable,
+    TagsDocument,
+)
 from .scan import Scan, ScanTable, Scanner
 from .cbom import Cbom, CbomTable
 from .opinion import Opinion, OpinionTable
