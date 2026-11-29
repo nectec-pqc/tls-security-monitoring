@@ -26,6 +26,7 @@ wheels/
 !/workdir/notebooks/
 !/workdir/.ipython/
 !/workdir/.jupyter/
+!/workdir/.config/
 
 /workdir/.ipython/*
 !/workdir/.ipython/profile_default/
@@ -35,3 +36,8 @@ wheels/
 /workdir/.jupyter/*
 !/workdir/.jupyter/jupyter_lab_config.py
 !/workdir/.jupyter/jupyter_server_config.py
+
+/workdir/.config/*
+!/workdir/.config/micro/
+/workdir/.config/micro/*
+!/workdir/.config/micro/settings.json

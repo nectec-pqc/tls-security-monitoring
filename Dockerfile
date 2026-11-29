@@ -11,7 +11,9 @@ RUN \
 RUN apt-get update && apt-get install -y --no-install-recommends \
   testssl.sh \
   nmap \
+  micro \
   && rm -rf /var/lib/apt/lists/*
+ENV EDITOR=micro
 COPY --from=ghcr.io/typst/typst:0.15.1 /bin/typst /usr/local/bin/typst
 ENV TYPST_FONT_PATHS=/opt/app/src/tlssec/core/export/fonts
 # Enable bytecode compilation

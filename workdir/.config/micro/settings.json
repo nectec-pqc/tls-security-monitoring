@@ -1,0 +1,10 @@
+{
+  "ft:yaml": {
+    "tabsize": 2,
+    "tabstospaces": true
+  },
+  "ft:json": {
+    "tabsize": 2,
+    "tabstospaces": true
+  }
+}
