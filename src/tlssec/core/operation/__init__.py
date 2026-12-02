@@ -314,6 +314,10 @@ def make_endpoint(session, port, ip, hostname, tags=()):
         endpoint_row = m.EndpointTable(**endpoint.model_dump())
         session.add(endpoint_row)
         session.flush()
+        _logger.info(f'adding endpoint {endpoint_row.hostname or endpoint_row.ip}:{endpoint_row.port}')
+    else:
+        _logger.info(f'endpoint {endpoint_row.hostname or endpoint_row.ip}:{endpoint_row.port} already exists; updating tags')
+
     for tag in tags:
         add_endpoint_tag(session, endpoint_row, tag)
     return endpoint_row

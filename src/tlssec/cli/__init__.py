@@ -428,6 +428,7 @@ def add(ctx):
 def add_commit(ctx, results, **kwargs):
     state = ctx.find_object(AppState)
     state.db.session.commit()
+    _logger.info('changes committed')
 
 
 @add.command(cls = ColoredCommand)
